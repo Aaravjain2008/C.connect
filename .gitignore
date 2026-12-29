@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.c-connect/
+CONTEXT_LOG.md
+*.mcpb
+.DS_Store

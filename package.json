@@ -1,0 +1,24 @@
+{
+  "name": "c-connect",
+  "version": "0.2.0",
+  "description": "C.connect — Local stdio MCP server connecting Claude Desktop to the official Antigravity CLI (agy).",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "bin": {
+    "c-connect": "dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test dist/test/*.test.js",
+    "pack:mcpb": "npm run build && node scripts/pack-mcpb.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}

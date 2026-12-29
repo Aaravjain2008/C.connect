@@ -1,0 +1,87 @@
+{
+  "manifest_version": "0.3",
+  "name": "c-connect",
+  "display_name": "C.connect",
+  "version": "0.2.0",
+  "description": "Connect Claude Desktop to your local Antigravity CLI (agy) over stdio.",
+  "author": {
+    "name": "C.connect"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/src/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/src/index.js",
+        "${user_config.allowed_workspaces}"
+      ],
+      "env": {
+        "C_CONNECT_AGY_PATH": "${user_config.agy_path}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "agy_health",
+      "description": "Check whether agy is installed, its version, and sign-in state."
+    },
+    {
+      "name": "agy_start",
+      "description": "Start a background agy headless task in an allowed workspace (default mode: plan). Audit required: call agy_changes, review the code, report problems by severity with file and line, and say what was not checked."
+    },
+    {
+      "name": "agy_status",
+      "description": "Check the state and short progress of a job."
+    },
+    {
+      "name": "agy_result",
+      "description": "Get the capped final answer, changed files, denied actions, token usage, and log path. Audit required: call agy_changes, review the code, report problems by severity with file and line, and say what was not checked."
+    },
+    {
+      "name": "agy_continue",
+      "description": "Send a follow-up prompt in an existing conversation using conversation_id (max 2 fix rounds for Supervisor mode). Audit required: call agy_changes, review the code, report problems by severity with file and line, and say what was not checked."
+    },
+    {
+      "name": "agy_cancel",
+      "description": "Stop a running job and its child processes."
+    },
+    {
+      "name": "agy_models",
+      "description": "List available Antigravity models."
+    },
+    {
+      "name": "agy_resume",
+      "description": "Resume work in a workspace from .c-connect/ files and git status."
+    },
+    {
+      "name": "agy_changes",
+      "description": "Read-only: get changed files and capped diffs for a completed job (works without git). Audit required: call agy_changes, review the code, report problems by severity with file and line, and say what was not checked."
+    },
+    {
+      "name": "agy_list_files",
+      "description": "Read-only: list eligible project files in an allowed workspace (excluding .env, keys, certs, credentials, .git, .c-connect, node_modules)."
+    },
+    {
+      "name": "agy_read_file",
+      "description": "Read-only: read one eligible text file in an allowed workspace in pages."
+    }
+  ],
+  "user_config": {
+    "allowed_workspaces": {
+      "type": "directory",
+      "title": "Allowed Workspace Folders",
+      "description": "Folders where C.connect is allowed to run Antigravity tasks.",
+      "multiple": true,
+      "required": true
+    },
+    "agy_path": {
+      "type": "string",
+      "title": "Antigravity CLI Path (Optional)",
+      "description": "Optional full path to the agy executable if C.connect cannot find it automatically.",
+      "default": "",
+      "required": false
+    }
+  }
+}
