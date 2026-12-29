@@ -1,5 +1,7 @@
 # C.connect
+> Unofficial project, not affiliated with or endorsed by Anthropic or Google.
 
+**Download:** get `C.connect.mcpb` from the [latest release](https://github.com/Aaravjain2008/C.connect/releases/latest). Tested on macOS (Apple Silicon) only.
 **C.connect** is a local Claude Desktop extension (`.mcpb`) that lets you delegate coding and planning tasks to the official **Antigravity CLI (`agy`)** directly from a Claude Desktop chat.
 
 It runs locally over `stdio` only—no network ports, no web dashboard, no database, and no extra accounts.
